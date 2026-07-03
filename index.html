@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistem Manajemen Anggota Gym</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f4f4f4;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #222;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      color: #000000;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    table thead {
+      background-color: #000000;
+      color: rgb(255, 255, 255);
+    }
+
+    table th, table td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    table tr:hover {
+      background-color: #f9f9f9;
+    }
+
+    .status {
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .aktif {
+      background-color: #d4edda;
+      color: #000000;
+    }
+
+    .expired {
+      background-color: #f8d7da;
+      color: #000000;
+    }
+
+    .detail {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .profile {
+      flex: 1;
+      min-width: 250px;
+      text-align: center;
+      background: #f9f9f9;
+      padding: 20px;
+      border-radius: 12px;
+    }
+
+    .profile img {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      margin-bottom: 15px;
+    }
+
+    .info {
+      flex: 2;
+      min-width: 300px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .box {
+      background: #f9f9f9;
+      padding: 15px;
+      border-radius: 10px;
+    }
+
+    .box h3 {
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    .box ul {
+      padding-left: 20px;
+    }
+
+    .box ul li {
+      margin-bottom: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Sistem Manajemen Anggota Gym (Membership)</h1>
+
+    <!-- Halaman List -->
+    <div class="card">
+      <h2>Halaman List Member</h2>
+
+      <!-- TOMBOL -->
+      <button onclick="tampilForm()" style="margin-bottom:15px; padding:8px 12px; background:black; color:white; border:none; border-radius:6px;">
+        + Tambah Member
+      </button>
+
+      <!-- FORM -->
+      <div id="formMember" style="display:none; margin-bottom:20px;">
+        <input type="text" id="idMember" placeholder="ID Member"><br><br>
+        <input type="text" id="nama" placeholder="Nama"><br><br>
+
+        <select id="paket">
+          <option>Gold</option>
+          <option>Silver</option>
+          <option>Platinum</option>
+        </select><br><br>
+
+        <input type="date" id="tanggal"><br><br>
+
+        <button onclick="tambahMember()">Simpan</button>
+        <button onclick="resetForm()">Reset</button>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID Member</th>
+            <th>Nama</th>
+            <th>Paket</th>
+            <th>Tanggal Join</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <!-- TAMBAH ID -->
+        <tbody id="tabelMember">
+          <tr>
+            <td>24130048</td>
+            <td>Addienul Islamil Haqqi</td>
+            <td>Gold</td>
+            <td>12-01-2026</td>
+            <td><span class="status aktif">Aktif</span></td>
+          </tr>
+          <tr>
+            <td>24130049</td>
+            <td>Azka Dafiq Ansor</td>
+            <td>Silver</td>
+            <td>20-02-2026</td>
+            <td><span class="status expired">Expired</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Halaman Detail -->
+    <div class="card">
+      <h2>Halaman Detail Member</h2>
+      <div class="detail">
+        
+        <div class="profile">
+          <img src="images/addien.jpeg" alt="Foto Profil">
+          <h3>Addienul Islamil Haqqi</h3>
+          <p>ID: 24130048</p>
+          <p>Paket: Gold</p>
+          <p>Status: Aktif</p>
+        </div>
+
+        <div class="info">
+          <div class="box">
+            <h3>Riwayat Kunjungan</h3>
+            <ul>
+              <li>20 April 2026 - Hadir</li>
+              <li>22 April 2026 - Hadir</li>
+              <li>24 April 2026 - Hadir</li>
+            </ul>
+          </div>
+
+          <div class="box">
+            <h3>Data Fisik</h3>
+            <p>Berat Badan: 72 Kg</p>
+            <p>Tinggi Badan: 175 cm</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPT -->
+  <script>
+    function tampilForm() {
+      document.getElementById("formMember").style.display = "block";
+    }
+
+    function resetForm() {
+      idMember.value = "";
+      nama.value = "";
+      tanggal.value = "";
+    }
+
+    function tambahMember() {
+      let id = idMember.value;
+      let nm = nama.value;
+      let pk = paket.value;
+      let tg = tanggal.value;
+
+      if(id === "" || nm === "" || tg === ""){
+        alert("Data harus diisi!");
+        return;
+      }
+
+      let row = document.getElementById("tabelMember").insertRow();
+
+      row.innerHTML = `
+        <td>${id}</td>
+        <td>${nm}</td>
+        <td>${pk}</td>
+        <td>${tg}</td>
+        <td><span class="status aktif">Aktif</span></td>
+      `;
+
+      resetForm();
+    }
+  </script>
+
+</body>
+</html>
